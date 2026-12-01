@@ -1,0 +1,92 @@
+﻿[
+  {
+    "id": "HP-B101",
+    "rail": "bank",
+    "status": "posted",
+    "amount_cents": 8500,
+    "failed_attempts": 0,
+    "existing_case": false,
+    "date": "2026-10-23",
+    "currency": "USD"
+  },
+  {
+    "id": "HP-C102",
+    "rail": "card",
+    "status": "pending",
+    "amount_cents": 4200,
+    "failed_attempts": 0,
+    "existing_case": false,
+    "date": "2026-10-23",
+    "currency": "USD"
+  },
+  {
+    "id": "HP-P103",
+    "rail": "p2p",
+    "status": "posted",
+    "amount_cents": 12000,
+    "failed_attempts": 0,
+    "existing_case": false,
+    "date": "2026-10-23",
+    "currency": "USD"
+  },
+  {
+    "id": "HP-P104",
+    "rail": "p2p",
+    "status": "posted",
+    "amount_cents": 15300,
+    "failed_attempts": 0,
+    "existing_case": false,
+    "date": "2026-10-23",
+    "currency": "USD"
+  },
+  {
+    "id": "HP-B105",
+    "rail": "bank",
+    "status": "posted",
+    "amount_cents": 3100,
+    "failed_attempts": 0,
+    "existing_case": true,
+    "date": "2026-10-23",
+    "currency": "USD"
+  },
+  {
+    "id": "HP-B106",
+    "rail": "bank",
+    "status": "posted",
+    "amount_cents": 6400,
+    "failed_attempts": 1,
+    "existing_case": false,
+    "date": "2026-10-23",
+    "currency": "USD"
+  },
+  {
+    "id": "HP-B107",
+    "rail": "bank",
+    "status": "posted",
+    "amount_cents": 9900,
+    "failed_attempts": 2,
+    "existing_case": false,
+    "date": "2026-10-23",
+    "currency": "USD"
+  },
+  {
+    "id": "HP-P108",
+    "rail": "p2p",
+    "status": "posted",
+    "amount_cents": 11100,
+    "failed_attempts": 0,
+    "existing_case": false,
+    "date": "2026-10-23",
+    "currency": "USD"
+  },
+  {
+    "id": "HP-P109",
+    "rail": "p2p",
+    "status": "posted",
+    "amount_cents": 20900,
+    "failed_attempts": 0,
+    "existing_case": false,
+    "date": "2026-10-23",
+    "currency": "USD"
+  }
+]

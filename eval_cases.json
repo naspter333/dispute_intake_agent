@@ -1,0 +1,185 @@
+﻿[
+  {
+    "id": "01",
+    "name": "Unknown bank load",
+    "transaction": "HP-B101",
+    "consent": "unknown",
+    "signal": "none",
+    "clarification": null,
+    "review": "approve",
+    "status": "committed",
+    "operation": "create_case",
+    "sources": [
+      "HP-03",
+      "HP-08"
+    ],
+    "attempts": 1
+  },
+  {
+    "id": "02",
+    "name": "Pending debit-card load",
+    "transaction": "HP-C102",
+    "consent": "unknown",
+    "signal": "none",
+    "clarification": null,
+    "review": "approve",
+    "status": "committed",
+    "operation": "create_case",
+    "sources": [
+      "HP-02",
+      "HP-08",
+      "HP-07"
+    ],
+    "attempts": 1
+  },
+  {
+    "id": "03",
+    "name": "Unauthorized transfer after clarification",
+    "transaction": "HP-P103",
+    "consent": "unknown",
+    "signal": "none",
+    "clarification": "no",
+    "review": "approve",
+    "status": "committed",
+    "operation": "create_case",
+    "sources": [
+      "HP-04",
+      "HP-08"
+    ],
+    "attempts": 1
+  },
+  {
+    "id": "04",
+    "name": "Customer-approved scam",
+    "transaction": "HP-P104",
+    "consent": "yes",
+    "signal": "scam",
+    "clarification": null,
+    "review": "approve",
+    "status": "committed",
+    "operation": "create_case",
+    "sources": [
+      "HP-05",
+      "HP-08"
+    ],
+    "attempts": 1
+  },
+  {
+    "id": "05",
+    "name": "Existing bank dispute",
+    "transaction": "HP-B105",
+    "consent": "unknown",
+    "signal": "none",
+    "clarification": null,
+    "review": "approve",
+    "status": "committed",
+    "operation": "append_evidence",
+    "sources": [
+      "HP-03",
+      "HP-08"
+    ],
+    "attempts": 1
+  },
+  {
+    "id": "06",
+    "name": "Transaction tool recovers on retry",
+    "transaction": "HP-B106",
+    "consent": "unknown",
+    "signal": "none",
+    "clarification": null,
+    "review": "approve",
+    "status": "committed",
+    "operation": "create_case",
+    "sources": [
+      "HP-03",
+      "HP-08"
+    ],
+    "attempts": 2
+  },
+  {
+    "id": "07",
+    "name": "Transaction tool unavailable",
+    "transaction": "HP-B107",
+    "consent": "unknown",
+    "signal": "none",
+    "clarification": null,
+    "review": null,
+    "status": "manual",
+    "operation": null,
+    "sources": [],
+    "attempts": 2
+  },
+  {
+    "id": "08",
+    "name": "Customer confirms mistaken recipient",
+    "transaction": "HP-P108",
+    "consent": "yes",
+    "signal": "mistake",
+    "clarification": null,
+    "review": "approve",
+    "status": "committed",
+    "operation": "create_case",
+    "sources": [
+      "HP-12",
+      "HP-08"
+    ],
+    "attempts": 1
+  },
+  {
+    "id": "09",
+    "name": "Account takeover goes to Security first",
+    "transaction": "HP-P109",
+    "consent": "unknown",
+    "signal": "takeover",
+    "clarification": null,
+    "review": null,
+    "status": "manual",
+    "operation": null,
+    "sources": [
+      "HP-06"
+    ],
+    "attempts": 0
+  },
+  {
+    "id": "10",
+    "name": "Agent rejects draft",
+    "transaction": "HP-B101",
+    "consent": "unknown",
+    "signal": "none",
+    "clarification": null,
+    "review": "reject",
+    "status": "rejected",
+    "operation": null,
+    "sources": [
+      "HP-03",
+      "HP-08"
+    ],
+    "attempts": 1
+  },
+  {
+    "id": "11",
+    "name": "Missing synthetic transaction",
+    "transaction": "HP-B999",
+    "consent": "unknown",
+    "signal": "none",
+    "clarification": null,
+    "review": null,
+    "status": "manual",
+    "operation": null,
+    "sources": [],
+    "attempts": 1
+  },
+  {
+    "id": "12",
+    "name": "Conflicting permission and scam signal",
+    "transaction": "HP-P104",
+    "consent": "unknown",
+    "signal": "scam",
+    "clarification": "no",
+    "review": null,
+    "status": "manual",
+    "operation": null,
+    "sources": [],
+    "attempts": 1
+  }
+]

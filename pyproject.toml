@@ -1,0 +1,9 @@
+[project]
+name = "harborpay-dispute-intake"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = ["langgraph==1.2.1", "langgraph-checkpoint-sqlite>=3,<4"]
+
+[tool.uv]
+package = false
+link-mode = "copy"

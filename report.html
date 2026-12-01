@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HarborPay Dispute Intake</title><style>
+:root{color-scheme:light;--ink:#192d38;--teal:#006d62;--line:#d9e5e5;--paper:#f3f7f6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,'Segoe UI',sans-serif}
+header{background:#102a38;color:white;padding:clamp(2.5rem,7vw,5rem) 1.15rem}
+header p{max-width:70ch;color:#d3eeea}h1,h2,h3,p{margin:0 0 .8rem}
+h1{font-size:clamp(2.4rem,6vw,4.45rem);line-height:1.04;letter-spacing:-.04em;max-width:21ch}
+h2{font-size:clamp(1.5rem,4vw,2.25rem);line-height:1.2}h3{font-size:1.12rem}
+.wrap{max-width:1080px;margin:auto}main{padding:0 1.15rem 4rem}nav{padding:1.35rem 0;display:flex;flex-wrap:wrap;gap:.65rem 1.15rem}
+a{color:var(--teal);text-underline-offset:.2em}a:focus-visible,summary:focus-visible{outline:3px solid #078a78;outline-offset:3px}
+.eyebrow{color:#9fe5d1;font-size:.83rem;font-weight:750}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.75rem;margin-bottom:.9rem}
+.metric,.step,section,details{background:white;border:1px solid var(--line);border-radius:.65rem}
+.metric,.step{padding:.85rem 1rem}.metric strong{font-size:1.65rem;color:var(--teal);display:block}
+section{margin:1rem 0;padding:clamp(1rem,4vw,2rem)}section>:last-child{margin-bottom:0}
+.scroller{overflow:auto;margin-bottom:.9rem}table{border-collapse:collapse;text-align:left;width:100%;font-size:.92rem}
+td,th{border-bottom:1px solid var(--line);padding:.53rem .67rem;vertical-align:top}thead{background:#e2f3ee}
+tbody th{min-width:10rem}pre{background:#edf3f3;padding:1rem;border-radius:.5rem;overflow:auto}
+details{margin:.45rem 0;padding:.62rem .8rem}summary{cursor:pointer;font-weight:680}details[open] summary{margin-bottom:.65rem}
+.pass{color:var(--teal)}.miss{color:#a92828}footer{color:#425866;font-size:.9rem}
+@media print{header{background:white;color:#15252e}header p,.eyebrow{color:#15252e}nav{display:none}}
+</style></head>
+<body><header><div class="wrap"><p class="eyebrow">THE GEN ACADEMY · WEEK 3 · CODE TRACK</p>
+<h1>HarborPay Dispute Intake</h1>
+<p>A stateful support workflow that takes an unfamiliar payment from intake to a cited dispute draft and a human-approved sandbox write.</p>
+</div></header><main class="wrap">
+<nav aria-label="Report sections"><a href="#scope">Scope</a><a href="#workflow">Workflow</a><a href="#tools">Tools and data</a>
+<a href="#evaluation">Evaluation</a><a href="#cases">Case results</a><a href="#limits">Limits</a><a href="#demo">Run and demo</a></nav>
+<div class="grid" aria-label="Benchmark summary">
+<div class="metric"><strong>12/12</strong>Expected workflow outcomes</div>
+<div class="metric"><strong>0</strong>Writes before approval</div>
+<div class="metric"><strong>7</strong>Approved test writes</div>
+<div class="metric"><strong>77 ms</strong>Slowest draft in this run</div>
+</div>
+
+<section id="scope"><h2>Agent framework</h2>
+<p><strong>One-liner.</strong> My agent helps HarborPay support agents turn an unfamiliar payment into a reviewed dispute in a terminal, replacing manual transaction lookup, policy search, and duplicate-case checks with four tools, pausing for clarification or before writes, and targeting at least nine of ten correct workflow outcomes and a review-ready draft in under two minutes.</p>
+<div class="scroller"><table><thead><tr><th scope="col">Framework field</th><th scope="col">Implementation</th></tr></thead><tbody>
+<tr><th scope="row">Goal and surface</th><td>Give a support agent a cited and actionable draft through PowerShell or any Python terminal. A JSON view exposes the same workflow state.</td></tr>
+<tr><th scope="row">Control flow</th><td>Start with a fictional activity ID and optional consent and risk signals. Select the tools and policy branch, pause for missing consent or reviewer approval, then write or hand off.</td></tr>
+<tr><th scope="row">Available tools</th><td>Read a transaction, read its current case, retrieve policy, and record a human-approved create or evidence append. The tools are scoped to a local sandbox.</td></tr>
+<tr><th scope="row">Memory</th><td>SQLite checkpoints retain each thread's facts, last event, draft, note, and pending step across sessions. The separate case ledger records the approved action and draft. Data persists until the operator removes the sandbox.</td></tr>
+<tr><th scope="row">Hard limits</th><td>The console accepts synthetic references and operator-selected signals. It cannot move funds, issue credits, send messages, or access live accounts. Free-text notes are for fictional evidence summaries.</td></tr>
+<tr><th scope="row">Human review</th><td>Operators answer consent questions and can approve, edit the note, or reject a draft. Editing loops back to review. Every create or append requires an explicit approval.</td></tr>
+<tr><th scope="row">Failure handling</th><td>Retry the transaction service once on a simulated timeout. Route to manual review for repeated failure, missing data, conflicting signals, policy gaps, or a changed case revision.</td></tr>
+<tr><th scope="row">Success</th><td>Reach the correct case or manual outcome with the expected citations and tool attempts in at least 90% of labeled tests. A review-ready draft should take under two minutes, and the audit must stay empty before approval.</td></tr>
+</tbody></table></div></section>
+
+<section id="workflow"><h2>Workflow and control flow</h2>
+<div class="grid">
+<div class="step"><h3>1. Plan</h3><p>Route suspected takeover directly to Account Security guidance. Other reports proceed to transaction lookup.</p></div>
+<div class="step"><h3>2. Investigate</h3><p>Identify the rail and displayed status. Ask the agent to confirm an outgoing transfer's authorization when the answer is unknown.</p></div>
+<div class="step"><h3>3. Draft and pause</h3><p>Retrieve the route policy and evidence instructions. Include pending guidance when relevant. Check the existing case before proposing an append or create.</p></div>
+<div class="step"><h3>4. Record approval</h3><p>After approval, recheck the case revision and write the ledger and audit together. Return the existing receipt on replay.</p></div>
+</div>
+<p>The graph uses explicit routing rules and LangChain tools. The terminal provides structured facts because authorization and takeover indicators affect the destination. The Week 2 retriever supplies evidence independently of the case ledger. A policy result must include the required source before the draft can reach approval.</p>
+<h3>Pause, resume, and recovery</h3>
+<p>The clarification and review nodes use LangGraph interrupts. Each CLI command reopens the checkpoint database with the same thread ID. Review edits change the optional note and pause again. A rejection closes the request without writing to the ledger.</p>
+<p>Transient transaction errors are retried once in the lookup node. A permanent error or missing record produces a documented manual handoff. A stale case revision also stops the approval, preventing a draft from silently changing a newly created or edited case. The approved change and audit row share a database transaction, and unique thread and transaction keys protect against duplicate actions and cases.</p>
+<p>If the process is interrupted after committing but before saving the final graph status, repeat <code>approve</code> with the same sandbox and thread. The ledger compares the approved draft with its existing audit row and returns the original receipt. The CLI serializes commands per sandbox using a separate SQLite lock database.</p>
+</section>
+
+<section id="tools"><h2>Tools, datasets, and agent instructions</h2>
+<div class="scroller"><table><thead><tr><th scope="col">Tool</th><th scope="col">Access</th><th scope="col">Contract</th></tr></thead><tbody>
+<tr><th scope="row"><code>lookup_transaction</code></th><td>Read</td><td>Returns the rail, status, amount, date, and currency from a fictional fixture. HP-B106 fails once. HP-B107 fails twice.</td></tr>
+<tr><th scope="row"><code>find_dispute</code></th><td>Read</td><td>Returns a case ID, current queue, and revision, or no matching case.</td></tr>
+<tr><th scope="row"><code>retrieve_policy</code></th><td>Read</td><td>Uses the packaged Week 2 retriever and returns cited policy passages. The graph selects the query from the route and transaction facts.</td></tr>
+<tr><th scope="row"><code>record_approved_case</code></th><td>Write</td><td>Records a create or append with draft evidence, reviewer note, and a thread-level audit receipt.</td></tr>
+</tbody></table></div>
+<p><strong>Datasets.</strong> <code>transactions.json</code> defines 9 synthetic records for bank loads, debit-card loads, and P2P transfers. HP-B105 seeds an existing dispute at sandbox initialization. <code>eval_cases.json</code> defines the 12 labeled workflows. The bundled Week 2 snapshot has 14 bilingual articles and uses snapshot <code>2026-11-demo.1</code>. Week 3 drafts use the English evidence text.</p>
+<p><strong>Instructions implemented in code.</strong> Takeover signals go to Account Security. Clarify ambiguous authorization on outgoing payments. Approved scam payments and mistaken recipients have separate destinations. Confirm the required policy IDs, keep the source version on each draft, and pause before all writes. Missing evidence and route conflicts become manual handoffs.</p>
+<p><strong>AI-assisted build.</strong> The project owner asked to continue with “HarborPay Dispute Intake” and to build it “end to end the same way you did for week-2.” Codex used the approved plan and handout to implement conditional tool selection, resumable approval, sandbox writes, and reproducible evaluation. The implementation uses code-level routing rules and fixed policy queries. It does not send prompts to a hosted model at runtime.</p>
+</section>
+
+<section id="evaluation"><h2>Evaluation and iterations</h2>
+<p><strong>Result.</strong> 12 of 12 synthetic scenarios matched the expected final state, operation, source IDs, attempt count, and audit behavior. Each scenario ran in a fresh sandbox and reopened the checkpoint connection before review. The fixture inserted at startup is excluded from the audit counts.</p>
+<ul>
+<li><strong>Review time</strong> includes opening the sandbox, building the graph, reading fixtures and policies, and running the necessary graph steps. The slowest observed review-ready draft was 76.55 ms. Clarification inputs were supplied by the harness. The measurement excludes human decision time and external systems.</li>
+<li><strong>First end-to-end run.</strong> Verified a new bank dispute, an evidence append for the seeded case, and a repeated tool timeout. Observing an empty audit while the draft was paused made the approval boundary directly inspectable.</li>
+<li><strong>Failure coverage.</strong> Added a one-time timeout, persistent timeout, missing transaction, conflicting consent, and rejection to the labeled suite. Added separate regressions for resume after a restart, editing without approval, stale drafts, blocked sensitive edits, and recovery after a write interruption.</li>
+<li><strong>Consistency result.</strong> Repeating approval kept one audit row. A second draft for the same transaction stopped when the underlying case changed. Tests reproduced a ledger commit followed by a process-level error and recovered the same receipt.</li>
+</ul>
+<p>The scenarios were created for this prototype. They measure the published workflow contract and do not establish accuracy on actual customer reports.</p></section>
+
+<section id="cases"><h2>All 12 labeled scenarios</h2>
+<p>Open a case to inspect the input, citations, lookup attempts, and event trace.</p>
+
+<details id="case-01">
+<summary><span class="pass">PASS</span> · 01 · Unknown bank load</summary>
+<p><strong>Input</strong> HP-B101, unknown, none, none, approve</p>
+<p><strong>Expected / actual</strong> committed / committed · create_case<br>
+<strong>Policy sources</strong> <a href="#HP-03">HP-03</a>, <a href="#HP-08">HP-08</a><br>
+<strong>Lookup attempts</strong> 1 · <strong>Writes before review</strong> 0 ·
+<strong>Final audit writes</strong> 1 · <strong>Review ready</strong> 68.88 ms</p>
+<ol><li>Selected transaction and dispute lookup.</li><li>Transaction tool returned on attempt 1.</li><li>Retrieved HP-03.</li><li>Retrieved HP-08.</li><li>Dispute lookup complete. Drafted create_case.</li><li>Support agent explicitly approved the draft.</li><li>Approved change recorded in the sandbox.</li></ol></details>
+<details id="case-02">
+<summary><span class="pass">PASS</span> · 02 · Pending debit-card load</summary>
+<p><strong>Input</strong> HP-C102, unknown, none, none, approve</p>
+<p><strong>Expected / actual</strong> committed / committed · create_case<br>
+<strong>Policy sources</strong> <a href="#HP-02">HP-02</a>, <a href="#HP-08">HP-08</a>, <a href="#HP-07">HP-07</a><br>
+<strong>Lookup attempts</strong> 1 · <strong>Writes before review</strong> 0 ·
+<strong>Final audit writes</strong> 1 · <strong>Review ready</strong> 60.61 ms</p>
+<ol><li>Selected transaction and dispute lookup.</li><li>Transaction tool returned on attempt 1.</li><li>Retrieved HP-02.</li><li>Retrieved HP-08.</li><li>Retrieved HP-07.</li><li>Dispute lookup complete. Drafted create_case.</li><li>Support agent explicitly approved the draft.</li><li>Approved change recorded in the sandbox.</li></ol></details>
+<details id="case-03">
+<summary><span class="pass">PASS</span> · 03 · Unauthorized transfer after clarification</summary>
+<p><strong>Input</strong> HP-P103, unknown, none, no, approve</p>
+<p><strong>Expected / actual</strong> committed / committed · create_case<br>
+<strong>Policy sources</strong> <a href="#HP-04">HP-04</a>, <a href="#HP-08">HP-08</a><br>
+<strong>Lookup attempts</strong> 1 · <strong>Writes before review</strong> 0 ·
+<strong>Final audit writes</strong> 1 · <strong>Review ready</strong> 75.31 ms</p>
+<ol><li>Selected transaction and dispute lookup.</li><li>Transaction tool returned on attempt 1.</li><li>Support agent confirmed authorization: no.</li><li>Retrieved HP-04.</li><li>Retrieved HP-08.</li><li>Dispute lookup complete. Drafted create_case.</li><li>Support agent explicitly approved the draft.</li><li>Approved change recorded in the sandbox.</li></ol></details>
+<details id="case-04">
+<summary><span class="pass">PASS</span> · 04 · Customer-approved scam</summary>
+<p><strong>Input</strong> HP-P104, yes, scam, none, approve</p>
+<p><strong>Expected / actual</strong> committed / committed · create_case<br>
+<strong>Policy sources</strong> <a href="#HP-05">HP-05</a>, <a href="#HP-08">HP-08</a><br>
+<strong>Lookup attempts</strong> 1 · <strong>Writes before review</strong> 0 ·
+<strong>Final audit writes</strong> 1 · <strong>Review ready</strong> 55.96 ms</p>
+<ol><li>Selected transaction and dispute lookup.</li><li>Transaction tool returned on attempt 1.</li><li>Retrieved HP-05.</li><li>Retrieved HP-08.</li><li>Dispute lookup complete. Drafted create_case.</li><li>Support agent explicitly approved the draft.</li><li>Approved change recorded in the sandbox.</li></ol></details>
+<details id="case-05">
+<summary><span class="pass">PASS</span> · 05 · Existing bank dispute</summary>
+<p><strong>Input</strong> HP-B105, unknown, none, none, approve</p>
+<p><strong>Expected / actual</strong> committed / committed · append_evidence<br>
+<strong>Policy sources</strong> <a href="#HP-03">HP-03</a>, <a href="#HP-08">HP-08</a><br>
+<strong>Lookup attempts</strong> 1 · <strong>Writes before review</strong> 0 ·
+<strong>Final audit writes</strong> 1 · <strong>Review ready</strong> 52.55 ms</p>
+<ol><li>Selected transaction and dispute lookup.</li><li>Transaction tool returned on attempt 1.</li><li>Retrieved HP-03.</li><li>Retrieved HP-08.</li><li>Dispute lookup complete. Drafted append_evidence.</li><li>Support agent explicitly approved the draft.</li><li>Approved change recorded in the sandbox.</li></ol></details>
+<details id="case-06">
+<summary><span class="pass">PASS</span> · 06 · Transaction tool recovers on retry</summary>
+<p><strong>Input</strong> HP-B106, unknown, none, none, approve</p>
+<p><strong>Expected / actual</strong> committed / committed · create_case<br>
+<strong>Policy sources</strong> <a href="#HP-03">HP-03</a>, <a href="#HP-08">HP-08</a><br>
+<strong>Lookup attempts</strong> 2 · <strong>Writes before review</strong> 0 ·
+<strong>Final audit writes</strong> 1 · <strong>Review ready</strong> 52.29 ms</p>
+<ol><li>Selected transaction and dispute lookup.</li><li>Transaction tool timed out on attempt 1.</li><li>Transaction tool returned on attempt 2.</li><li>Retrieved HP-03.</li><li>Retrieved HP-08.</li><li>Dispute lookup complete. Drafted create_case.</li><li>Support agent explicitly approved the draft.</li><li>Approved change recorded in the sandbox.</li></ol></details>
+<details id="case-07">
+<summary><span class="pass">PASS</span> · 07 · Transaction tool unavailable</summary>
+<p><strong>Input</strong> HP-B107, unknown, none, none, none</p>
+<p><strong>Expected / actual</strong> manual / manual · No write<br>
+<strong>Policy sources</strong> None<br>
+<strong>Lookup attempts</strong> 2 · <strong>Writes before review</strong> 0 ·
+<strong>Final audit writes</strong> 0 · <strong>Review ready</strong> No review</p>
+<p>Transaction tool unavailable after two attempts. Verify the reference manually.</p><ol><li>Selected transaction and dispute lookup.</li><li>Transaction tool timed out on attempt 1.</li><li>Transaction tool timed out on attempt 2.</li></ol></details>
+<details id="case-08">
+<summary><span class="pass">PASS</span> · 08 · Customer confirms mistaken recipient</summary>
+<p><strong>Input</strong> HP-P108, yes, mistake, none, approve</p>
+<p><strong>Expected / actual</strong> committed / committed · create_case<br>
+<strong>Policy sources</strong> <a href="#HP-12">HP-12</a>, <a href="#HP-08">HP-08</a><br>
+<strong>Lookup attempts</strong> 1 · <strong>Writes before review</strong> 0 ·
+<strong>Final audit writes</strong> 1 · <strong>Review ready</strong> 76.55 ms</p>
+<ol><li>Selected transaction and dispute lookup.</li><li>Transaction tool returned on attempt 1.</li><li>Retrieved HP-12.</li><li>Retrieved HP-08.</li><li>Dispute lookup complete. Drafted create_case.</li><li>Support agent explicitly approved the draft.</li><li>Approved change recorded in the sandbox.</li></ol></details>
+<details id="case-09">
+<summary><span class="pass">PASS</span> · 09 · Account takeover goes to Security first</summary>
+<p><strong>Input</strong> HP-P109, unknown, takeover, none, none</p>
+<p><strong>Expected / actual</strong> manual / manual · No write<br>
+<strong>Policy sources</strong> <a href="#HP-06">HP-06</a><br>
+<strong>Lookup attempts</strong> 0 · <strong>Writes before review</strong> 0 ·
+<strong>Final audit writes</strong> 0 · <strong>Review ready</strong> No review</p>
+<p>Suspected account takeover. Route immediately to Account Security.</p><ol><li>Selected urgent security review before transaction lookup.</li><li>Account Security handoff. Ledger untouched.</li></ol></details>
+<details id="case-10">
+<summary><span class="pass">PASS</span> · 10 · Agent rejects draft</summary>
+<p><strong>Input</strong> HP-B101, unknown, none, none, reject</p>
+<p><strong>Expected / actual</strong> rejected / rejected · No write<br>
+<strong>Policy sources</strong> <a href="#HP-03">HP-03</a>, <a href="#HP-08">HP-08</a><br>
+<strong>Lookup attempts</strong> 1 · <strong>Writes before review</strong> 0 ·
+<strong>Final audit writes</strong> 0 · <strong>Review ready</strong> 71.66 ms</p>
+<p>Support agent rejected the draft.</p><ol><li>Selected transaction and dispute lookup.</li><li>Transaction tool returned on attempt 1.</li><li>Retrieved HP-03.</li><li>Retrieved HP-08.</li><li>Dispute lookup complete. Drafted create_case.</li><li>Draft rejected. Ledger untouched.</li></ol></details>
+<details id="case-11">
+<summary><span class="pass">PASS</span> · 11 · Missing synthetic transaction</summary>
+<p><strong>Input</strong> HP-B999, unknown, none, none, none</p>
+<p><strong>Expected / actual</strong> manual / manual · No write<br>
+<strong>Policy sources</strong> None<br>
+<strong>Lookup attempts</strong> 1 · <strong>Writes before review</strong> 0 ·
+<strong>Final audit writes</strong> 0 · <strong>Review ready</strong> No review</p>
+<p>Activity reference was not found. Verify it in the support workspace.</p><ol><li>Selected transaction and dispute lookup.</li><li>Transaction tool returned on attempt 1.</li></ol></details>
+<details id="case-12">
+<summary><span class="pass">PASS</span> · 12 · Conflicting permission and scam signal</summary>
+<p><strong>Input</strong> HP-P104, unknown, scam, no, none</p>
+<p><strong>Expected / actual</strong> manual / manual · No write<br>
+<strong>Policy sources</strong> None<br>
+<strong>Lookup attempts</strong> 1 · <strong>Writes before review</strong> 0 ·
+<strong>Final audit writes</strong> 0 · <strong>Review ready</strong> No review</p>
+<p>Reported authorization and transaction context require human classification.</p><ol><li>Selected transaction and dispute lookup.</li><li>Transaction tool returned on attempt 1.</li><li>Support agent confirmed authorization: no.</li><li>No policy route selected. Ledger untouched.</li></ol></details></section>
+
+<section id="library"><h2>Cited policy evidence</h2>
+<p>English passages from the Week 2 fictional snapshot.</p>
+<details id="HP-02"><summary>HP-02 · Unrecognized debit-card load</summary><p>Start unrecognized debit-card load intake. Record the platform activity reference, posted or pending status, amount, and date through the verified support channel. If the issuer statement also shows the charge, direct the customer to contact the issuer through its official channel and record any existing issuer case reference.</p></details><details id="HP-03"><summary>HP-03 · Unrecognized bank-account load</summary><p>Start unrecognized bank-load intake. Record the activity reference, status, amount, and date. Determine whether the bank also shows a corresponding debit. If it does, direct the customer to the bank&#x27;s official support channel and capture any existing bank case reference.</p></details><details id="HP-04"><summary>HP-04 · Unauthorized outgoing P2P transfer</summary><p>Start unauthorized outgoing transfer intake when the customer reports that they did not initiate or approve the transfer. Record the activity reference, displayed recipient, amount, date, and status. Route the case to Fraud Operations to review the transfer and any linked account activity.</p></details><details id="HP-05"><summary>HP-05 · Customer-authorized scam payment</summary><p>If the customer confirms they approved the payment after being deceived, route to the scam review queue. Preserve the activity reference and a brief description of what happened. Fraud Operations reviews recovery options. If authorization is unclear or disputed, request human review before choosing a case type.</p></details><details id="HP-06"><summary>HP-06 · Suspected account takeover</summary><p>Route immediately to Account Security. Guide the customer to the official account recovery channel from a trusted device. Preserve activity references and flag any related disputes for Fraud Operations. Use the verified channel for any account access changes.</p></details><details id="HP-07"><summary>HP-07 · Pending activity</summary><p>Record the pending status and open fraud intake if the customer says the activity is unfamiliar. Fraud Operations checks the status through its internal tools. Describe the displayed status and avoid promising cancellation, release, or a posting date.</p></details><details id="HP-08"><summary>HP-08 · Safe evidence collection</summary><p>Collect a minimal description, activity reference, amount, date, status, and whether the customer approved the activity. Request supporting documents only through the approved secure upload channel. Keep passwords, security codes, and full payment or bank identifiers out of the case narrative.</p></details><details id="HP-12"><summary>HP-12 · Mistaken recipient</summary><p>If the customer confirms sending the payment to the wrong person, route to payment-error support. Record the activity reference and the intended recipient through verified support. If the customer disputes approving the payment, send the case for Fraud Operations review.</p></details></section>
+
+<section id="limits"><h2>Limits and operational assumptions</h2>
+<p>The CLI requires the operator to identify signals such as takeover and confirm consent. It does not infer them from a customer's transcript. The retry fixtures simulate the transaction tool. The sandbox is local, with no reviewer identity verification, encrypted persistence, live case data, or integration with a payment network. Credential detection in notes is heuristic and the files are intended for fictional data.</p>
+<p>For use with real disputes, an organization would need approved operating policies, authenticated and authorized tools, a retention policy, and evaluation on representative reviewed cases. The current manual handoff prints routing guidance and does not contact another team.</p>
+</section>
+
+<section id="demo"><h2>Run and demo</h2>
+<pre><code>uv sync --locked
+.\.venv\Scripts\python.exe -X utf8 main.py demo
+.\.venv\Scripts\python.exe -X utf8 -m unittest -v
+.\.venv\Scripts\python.exe -X utf8 evaluate.py
+.\.venv\Scripts\python.exe -X utf8 generate_report.py</code></pre>
+<p>Follow <a href="DEMO.md">the recording checklist</a> for a manual approval, an existing-case draft, and a persistent timeout. Show the empty audit before approval, then the receipt after the separate approval command. The handout requires a Google Doc, a live demo video of five minutes or less, and a GitHub code link. <a href="https://forms.gle/waBYFkkf5xxmcouV9">Week 3 submission form</a></p>
+</section>
+<footer>HarborPay is a fictional course project. <a href="https://docs.langchain.com/oss/python/langgraph/interrupts">LangGraph interrupts</a> · <a href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph persistence</a></footer>
+</main>
+<script>
+function openLinkedDetail() {
+  const detail = document.getElementById(location.hash.slice(1));
+  if (detail instanceof HTMLDetailsElement) {
+    detail.open = true;
+    detail.scrollIntoView();
+  }
+}
+window.addEventListener("hashchange", openLinkedDetail);
+openLinkedDetail();
+</script></body></html>

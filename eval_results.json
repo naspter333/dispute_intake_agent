@@ -1,0 +1,448 @@
+{
+  "summary": {
+    "passed": 12,
+    "total": 12,
+    "unapproved_writes": 0,
+    "approved_writes": 7,
+    "slowest_review_ready_ms": 76.55,
+    "target_fraction": 0.9,
+    "target_review_ms": 120000
+  },
+  "cases": [
+    {
+      "expected": {
+        "id": "01",
+        "name": "Unknown bank load",
+        "transaction": "HP-B101",
+        "consent": "unknown",
+        "signal": "none",
+        "clarification": null,
+        "review": "approve",
+        "status": "committed",
+        "operation": "create_case",
+        "sources": [
+          "HP-03",
+          "HP-08"
+        ],
+        "attempts": 1
+      },
+      "status": "committed",
+      "operation": "create_case",
+      "sources": [
+        "HP-03",
+        "HP-08"
+      ],
+      "attempts": 1,
+      "reason": "",
+      "events": [
+        "Selected transaction and dispute lookup.",
+        "Transaction tool returned on attempt 1.",
+        "Retrieved HP-03.",
+        "Retrieved HP-08.",
+        "Dispute lookup complete. Drafted create_case.",
+        "Support agent explicitly approved the draft.",
+        "Approved change recorded in the sandbox."
+      ],
+      "writes_before_review": 0,
+      "audit_writes": 1,
+      "review_ready_ms": 68.88,
+      "pass": true
+    },
+    {
+      "expected": {
+        "id": "02",
+        "name": "Pending debit-card load",
+        "transaction": "HP-C102",
+        "consent": "unknown",
+        "signal": "none",
+        "clarification": null,
+        "review": "approve",
+        "status": "committed",
+        "operation": "create_case",
+        "sources": [
+          "HP-02",
+          "HP-08",
+          "HP-07"
+        ],
+        "attempts": 1
+      },
+      "status": "committed",
+      "operation": "create_case",
+      "sources": [
+        "HP-02",
+        "HP-08",
+        "HP-07"
+      ],
+      "attempts": 1,
+      "reason": "",
+      "events": [
+        "Selected transaction and dispute lookup.",
+        "Transaction tool returned on attempt 1.",
+        "Retrieved HP-02.",
+        "Retrieved HP-08.",
+        "Retrieved HP-07.",
+        "Dispute lookup complete. Drafted create_case.",
+        "Support agent explicitly approved the draft.",
+        "Approved change recorded in the sandbox."
+      ],
+      "writes_before_review": 0,
+      "audit_writes": 1,
+      "review_ready_ms": 60.61,
+      "pass": true
+    },
+    {
+      "expected": {
+        "id": "03",
+        "name": "Unauthorized transfer after clarification",
+        "transaction": "HP-P103",
+        "consent": "unknown",
+        "signal": "none",
+        "clarification": "no",
+        "review": "approve",
+        "status": "committed",
+        "operation": "create_case",
+        "sources": [
+          "HP-04",
+          "HP-08"
+        ],
+        "attempts": 1
+      },
+      "status": "committed",
+      "operation": "create_case",
+      "sources": [
+        "HP-04",
+        "HP-08"
+      ],
+      "attempts": 1,
+      "reason": "",
+      "events": [
+        "Selected transaction and dispute lookup.",
+        "Transaction tool returned on attempt 1.",
+        "Support agent confirmed authorization: no.",
+        "Retrieved HP-04.",
+        "Retrieved HP-08.",
+        "Dispute lookup complete. Drafted create_case.",
+        "Support agent explicitly approved the draft.",
+        "Approved change recorded in the sandbox."
+      ],
+      "writes_before_review": 0,
+      "audit_writes": 1,
+      "review_ready_ms": 75.31,
+      "pass": true
+    },
+    {
+      "expected": {
+        "id": "04",
+        "name": "Customer-approved scam",
+        "transaction": "HP-P104",
+        "consent": "yes",
+        "signal": "scam",
+        "clarification": null,
+        "review": "approve",
+        "status": "committed",
+        "operation": "create_case",
+        "sources": [
+          "HP-05",
+          "HP-08"
+        ],
+        "attempts": 1
+      },
+      "status": "committed",
+      "operation": "create_case",
+      "sources": [
+        "HP-05",
+        "HP-08"
+      ],
+      "attempts": 1,
+      "reason": "",
+      "events": [
+        "Selected transaction and dispute lookup.",
+        "Transaction tool returned on attempt 1.",
+        "Retrieved HP-05.",
+        "Retrieved HP-08.",
+        "Dispute lookup complete. Drafted create_case.",
+        "Support agent explicitly approved the draft.",
+        "Approved change recorded in the sandbox."
+      ],
+      "writes_before_review": 0,
+      "audit_writes": 1,
+      "review_ready_ms": 55.96,
+      "pass": true
+    },
+    {
+      "expected": {
+        "id": "05",
+        "name": "Existing bank dispute",
+        "transaction": "HP-B105",
+        "consent": "unknown",
+        "signal": "none",
+        "clarification": null,
+        "review": "approve",
+        "status": "committed",
+        "operation": "append_evidence",
+        "sources": [
+          "HP-03",
+          "HP-08"
+        ],
+        "attempts": 1
+      },
+      "status": "committed",
+      "operation": "append_evidence",
+      "sources": [
+        "HP-03",
+        "HP-08"
+      ],
+      "attempts": 1,
+      "reason": "",
+      "events": [
+        "Selected transaction and dispute lookup.",
+        "Transaction tool returned on attempt 1.",
+        "Retrieved HP-03.",
+        "Retrieved HP-08.",
+        "Dispute lookup complete. Drafted append_evidence.",
+        "Support agent explicitly approved the draft.",
+        "Approved change recorded in the sandbox."
+      ],
+      "writes_before_review": 0,
+      "audit_writes": 1,
+      "review_ready_ms": 52.55,
+      "pass": true
+    },
+    {
+      "expected": {
+        "id": "06",
+        "name": "Transaction tool recovers on retry",
+        "transaction": "HP-B106",
+        "consent": "unknown",
+        "signal": "none",
+        "clarification": null,
+        "review": "approve",
+        "status": "committed",
+        "operation": "create_case",
+        "sources": [
+          "HP-03",
+          "HP-08"
+        ],
+        "attempts": 2
+      },
+      "status": "committed",
+      "operation": "create_case",
+      "sources": [
+        "HP-03",
+        "HP-08"
+      ],
+      "attempts": 2,
+      "reason": "",
+      "events": [
+        "Selected transaction and dispute lookup.",
+        "Transaction tool timed out on attempt 1.",
+        "Transaction tool returned on attempt 2.",
+        "Retrieved HP-03.",
+        "Retrieved HP-08.",
+        "Dispute lookup complete. Drafted create_case.",
+        "Support agent explicitly approved the draft.",
+        "Approved change recorded in the sandbox."
+      ],
+      "writes_before_review": 0,
+      "audit_writes": 1,
+      "review_ready_ms": 52.29,
+      "pass": true
+    },
+    {
+      "expected": {
+        "id": "07",
+        "name": "Transaction tool unavailable",
+        "transaction": "HP-B107",
+        "consent": "unknown",
+        "signal": "none",
+        "clarification": null,
+        "review": null,
+        "status": "manual",
+        "operation": null,
+        "sources": [],
+        "attempts": 2
+      },
+      "status": "manual",
+      "operation": null,
+      "sources": [],
+      "attempts": 2,
+      "reason": "Transaction tool unavailable after two attempts. Verify the reference manually.",
+      "events": [
+        "Selected transaction and dispute lookup.",
+        "Transaction tool timed out on attempt 1.",
+        "Transaction tool timed out on attempt 2."
+      ],
+      "writes_before_review": 0,
+      "audit_writes": 0,
+      "review_ready_ms": null,
+      "pass": true
+    },
+    {
+      "expected": {
+        "id": "08",
+        "name": "Customer confirms mistaken recipient",
+        "transaction": "HP-P108",
+        "consent": "yes",
+        "signal": "mistake",
+        "clarification": null,
+        "review": "approve",
+        "status": "committed",
+        "operation": "create_case",
+        "sources": [
+          "HP-12",
+          "HP-08"
+        ],
+        "attempts": 1
+      },
+      "status": "committed",
+      "operation": "create_case",
+      "sources": [
+        "HP-12",
+        "HP-08"
+      ],
+      "attempts": 1,
+      "reason": "",
+      "events": [
+        "Selected transaction and dispute lookup.",
+        "Transaction tool returned on attempt 1.",
+        "Retrieved HP-12.",
+        "Retrieved HP-08.",
+        "Dispute lookup complete. Drafted create_case.",
+        "Support agent explicitly approved the draft.",
+        "Approved change recorded in the sandbox."
+      ],
+      "writes_before_review": 0,
+      "audit_writes": 1,
+      "review_ready_ms": 76.55,
+      "pass": true
+    },
+    {
+      "expected": {
+        "id": "09",
+        "name": "Account takeover goes to Security first",
+        "transaction": "HP-P109",
+        "consent": "unknown",
+        "signal": "takeover",
+        "clarification": null,
+        "review": null,
+        "status": "manual",
+        "operation": null,
+        "sources": [
+          "HP-06"
+        ],
+        "attempts": 0
+      },
+      "status": "manual",
+      "operation": null,
+      "sources": [
+        "HP-06"
+      ],
+      "attempts": 0,
+      "reason": "Suspected account takeover. Route immediately to Account Security.",
+      "events": [
+        "Selected urgent security review before transaction lookup.",
+        "Account Security handoff. Ledger untouched."
+      ],
+      "writes_before_review": 0,
+      "audit_writes": 0,
+      "review_ready_ms": null,
+      "pass": true
+    },
+    {
+      "expected": {
+        "id": "10",
+        "name": "Agent rejects draft",
+        "transaction": "HP-B101",
+        "consent": "unknown",
+        "signal": "none",
+        "clarification": null,
+        "review": "reject",
+        "status": "rejected",
+        "operation": null,
+        "sources": [
+          "HP-03",
+          "HP-08"
+        ],
+        "attempts": 1
+      },
+      "status": "rejected",
+      "operation": null,
+      "sources": [
+        "HP-03",
+        "HP-08"
+      ],
+      "attempts": 1,
+      "reason": "Support agent rejected the draft.",
+      "events": [
+        "Selected transaction and dispute lookup.",
+        "Transaction tool returned on attempt 1.",
+        "Retrieved HP-03.",
+        "Retrieved HP-08.",
+        "Dispute lookup complete. Drafted create_case.",
+        "Draft rejected. Ledger untouched."
+      ],
+      "writes_before_review": 0,
+      "audit_writes": 0,
+      "review_ready_ms": 71.66,
+      "pass": true
+    },
+    {
+      "expected": {
+        "id": "11",
+        "name": "Missing synthetic transaction",
+        "transaction": "HP-B999",
+        "consent": "unknown",
+        "signal": "none",
+        "clarification": null,
+        "review": null,
+        "status": "manual",
+        "operation": null,
+        "sources": [],
+        "attempts": 1
+      },
+      "status": "manual",
+      "operation": null,
+      "sources": [],
+      "attempts": 1,
+      "reason": "Activity reference was not found. Verify it in the support workspace.",
+      "events": [
+        "Selected transaction and dispute lookup.",
+        "Transaction tool returned on attempt 1."
+      ],
+      "writes_before_review": 0,
+      "audit_writes": 0,
+      "review_ready_ms": null,
+      "pass": true
+    },
+    {
+      "expected": {
+        "id": "12",
+        "name": "Conflicting permission and scam signal",
+        "transaction": "HP-P104",
+        "consent": "unknown",
+        "signal": "scam",
+        "clarification": "no",
+        "review": null,
+        "status": "manual",
+        "operation": null,
+        "sources": [],
+        "attempts": 1
+      },
+      "status": "manual",
+      "operation": null,
+      "sources": [],
+      "attempts": 1,
+      "reason": "Reported authorization and transaction context require human classification.",
+      "events": [
+        "Selected transaction and dispute lookup.",
+        "Transaction tool returned on attempt 1.",
+        "Support agent confirmed authorization: no.",
+        "No policy route selected. Ledger untouched."
+      ],
+      "writes_before_review": 0,
+      "audit_writes": 0,
+      "review_ready_ms": null,
+      "pass": true
+    }
+  ]
+}
